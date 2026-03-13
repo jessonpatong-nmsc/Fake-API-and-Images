@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fake API and Images</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background-color: #e6e6e6;
+    margin:0;
+    padding:40px;
+}
+
+/* container */
+.container{
+    background:white;
+    padding:40px;
+    max-width:1000px;
+    margin:auto;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+}
+
+/* CENTER LOGO */
+.logo{
+    display:block;
+    margin:0 auto;
+    width:100px;
+}
+
+/* TITLE */
+.school-name{
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th, td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#f2f2f2;
+}
+
+/* API pictures */
+.user-img{
+    width:120px;
+    height:120px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+
+        <img src="logo.png" class="logo">
+
+        <div class="school-name">
+            Northwestern Mindanao State College of<br>
+            Science and Technology
+        </div>
+
+        Labuyo, Tangub City
+
+    </div>
+
+
+    <h2>Fake API and Images</h2>
+
+    <p>
+    Using the API link https://fake-json-api.mock.beeceptor.com/users, 
+    create a web page that appends your personal information at the end.
+    </p>
+
+
+    <!-- TABLE -->
+    <table id="userTable">
+        <thead>
+        <tr>
+            <th>Picture</th>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Company</th>
+            <th>Address</th>
+            <th>Country</th>
+            <th>ZIP</th>
+        </tr>
+        </thead>
+
+        <tbody></tbody>
+    </table>
+
+</div>
+
+<script>
+
+fetch("https://fake-json-api.mock.beeceptor.com/users")
+.then(response => response.json())
+.then(data => {
+
+    const table = document.querySelector("#userTable tbody");
+
+    data.forEach(user => {
+
+        let row = `
+        <tr>
+            <td><img src="${user.photo}" class="user-img"></td>
+            <td>${user.id}</td>
+            <td>${user.name}</td>
+            <td>${user.email}</td>
+            <td>${user.company}</td>
+            <td>${user.address}</td>
+            <td>${user.country}</td>
+            <td>${user.zip}</td>
+        </tr>
+        `;
+
+        table.innerHTML += row;
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
